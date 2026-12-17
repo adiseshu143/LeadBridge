@@ -9,6 +9,7 @@ import { demoFindUserByEmail } from "@/lib/demo/store";
 import { loginSchema } from "@/lib/validations/auth";
 
 export const authConfig: NextAuthConfig = {
+  trustHost: true,
   secret: process.env.AUTH_SECRET || (process.env.NODE_ENV !== "production" ? "leadbridge-local-dev-secret-change-me" : undefined),
   session: {
     strategy: "jwt",

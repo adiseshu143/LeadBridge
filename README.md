@@ -39,8 +39,8 @@ LeadBridge is a full-stack B2B SaaS CRM and export management application built 
    - `HUNTER_API_KEY` — Server-side Hunter.io API key for Domain Search v2
    - `APOLLO_API_KEY` — Server-side Apollo.io API key for People Search v1
 
-   Optional local-only demo mode (non-production, when `DATABASE_URL` is unset):
-   - `LEADBRIDGE_DEMO_MODE=true` — Enables a password-authenticated local demo workspace (`demo@leadbridge.example.com` / `LeadBridgeDemo1!`) with 30 fictional `example.com` buyers stored in `.leadbridge-demo/store.json`. Never enabled automatically in production.
+   Optional demo mode (only when explicitly enabled and `DATABASE_URL` is unset):
+   - `LEADBRIDGE_DEMO_MODE=true` — Enables a password-authenticated demo workspace (`demo@leadbridge.example.com` / `LeadBridgeDemo1!`) with 30 fictional `example.com` buyers. Never enabled automatically if unset.
 
 3. **Push schema / run migrations**:
    ```bash

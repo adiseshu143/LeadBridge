@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import bcrypt from "bcryptjs";
 import { FICTIONAL_BUYERS } from "@/lib/db/fictional-buyers";
@@ -98,7 +99,14 @@ interface DemoStoreData {
   activityLogs: DemoActivityLog[];
 }
 
-const DEMO_DIR = path.join(process.cwd(), ".leadbridge-demo");
+function resolveDemoDir(): string {
+  if (process.env.VERCEL === "1" || process.env.AWS_LAMBDA_FUNCTION_NAME) {
+    return path.join(os.tmpdir(), ".leadbridge-demo");
+  }
+  return path.join(process.cwd(), ".leadbridge-demo");
+}
+
+const DEMO_DIR = resolveDemoDir();
 const DEMO_FILE = path.join(DEMO_DIR, "store.json");
 
 const globalForDemo = globalThis as unknown as {

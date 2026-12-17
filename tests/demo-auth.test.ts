@@ -18,13 +18,13 @@ describe("Local demo mode password authentication & isolation", () => {
     process.env = { ...originalEnv };
   });
 
-  it("never enables demo mode in production or when DATABASE_URL is configured", () => {
-    process.env.LEADBRIDGE_DEMO_MODE = "true";
+  it("never enables demo mode automatically in production or when DATABASE_URL is configured", () => {
+    delete process.env.LEADBRIDGE_DEMO_MODE;
     process.env.DATABASE_URL = "";
     (process.env as Record<string, string | undefined>).NODE_ENV = "production";
     expect(isDemoModeEnabled()).toBe(false);
 
-    (process.env as Record<string, string | undefined>).NODE_ENV = "development";
+    process.env.LEADBRIDGE_DEMO_MODE = "true";
     process.env.DATABASE_URL = "postgresql://user:pass@localhost:5432/leadbridge";
     expect(isDemoModeEnabled()).toBe(false);
 

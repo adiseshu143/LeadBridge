@@ -21,7 +21,6 @@ export function isDatabaseConfigured(): boolean {
 
 export function isDemoModeEnabled(): boolean {
   return (
-    process.env.NODE_ENV !== "production" &&
     process.env.LEADBRIDGE_DEMO_MODE === "true" &&
     !isDatabaseConfigured()
   );

@@ -104,10 +104,10 @@ export default function LoginPage() {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" />
                 <div>
                   <p className="font-semibold">
-                    Local Demo Mode Active (Non-Production)
+                    Demo Mode Active
                   </p>
                   <p className="mt-0.5">
-                    Sign in with password authentication using the local demo
+                    Sign in with password authentication using the demo
                     workspace (30 fictional <code>example.com</code> buyers):
                   </p>
                   <p className="mt-1 font-mono text-[11px]">
@@ -135,13 +135,17 @@ export default function LoginPage() {
           {dbReady === false && !demoMode && (
             <div className="mb-4 flex items-start gap-2.5 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-xs text-[#92400E]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
-              <div>
-                <p className="font-semibold">Database setup required</p>
-                <p className="mt-0.5">
-                  Configure <code>DATABASE_URL</code> in <code>.env.local</code>{" "}
-                  and run <code>npm run db:push</code>, or set{" "}
-                  <code>LEADBRIDGE_DEMO_MODE=true</code> in{" "}
-                  <code>.env.local</code> for local demo review.
+              <div className="space-y-1">
+                <p className="font-semibold">Database or Demo Mode setup required</p>
+                <p>
+                  Set <code>DATABASE_URL</code> and <code>AUTH_SECRET</code> in your
+                  environment variables (or Vercel Project Settings) and run{" "}
+                  <code>npm run db:push</code>.
+                </p>
+                <p>
+                  To preview with fictional demo data without a database, explicitly set{" "}
+                  <code>LEADBRIDGE_DEMO_MODE=true</code> and <code>AUTH_SECRET</code> in
+                  your environment variables and redeploy.
                 </p>
               </div>
             </div>
